@@ -12,7 +12,7 @@ workspace. Before writing each rule, I measured what normal activity looks like 
 environment.
 
 Built in November 2026 in a free Azure subscription and my AWS lab account, inside Sentinel's 31-day
-free trial.
+free trial, and torn down on 30 November 2026 once the write-up and evidence were complete.
 
 ## Architecture
 
@@ -162,11 +162,24 @@ removed them, but no events from before the connection appear in Sentinel. Micro
 documentation does not say whether the connector skips files that were waiting before it was
 connected, and I have not tested it.
 
+## Teardown
+
+The lab was removed on 30 November 2026, with a read-only check before and after each step
+([evidence](evidence/teardown-2026-11-30.txt)). In AWS: the S3 event notification, the SQS queue,
+the role's permissions, the role, and the OIDC identity provider, in that order, so nothing was left
+trusting Microsoft once the role was gone. In Azure: both diagnostic settings, the test group, and
+the resource group, which removed the Sentinel workspace and all the log data in it.
+
+What was kept on purpose: the AWS trail and GuardDuty (they belong to my AWS portfolio, not this
+lab). What was left behind: the 61 disabled detection rules that the Amazon Web Services solution
+created in Microsoft Defender. They are switched off and the table they would read no longer exists,
+so they do nothing.
+
 ## Files
 
 | Path | What it is |
 |---|---|
 | [`rules/`](rules/) | The three detections, each with its query, settings and tests |
-| [`evidence/`](evidence/) | The test run and the measurements, with account IDs, other IDs, email addresses and IP addresses masked |
+| [`evidence/`](evidence/) | The test run, the measurements and the teardown record, with account IDs, other IDs, email addresses and IP addresses masked |
 | [`../scripts/test-rules.sh`](../scripts/test-rules.sh) | Runs every rule's tests |
 | [`../scripts/collect-evidence.sh`](../scripts/collect-evidence.sh) | Regenerates the evidence files |

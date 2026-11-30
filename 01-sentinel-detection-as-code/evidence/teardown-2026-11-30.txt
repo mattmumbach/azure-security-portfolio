@@ -1,0 +1,62 @@
+== before teardown 2026-11-30T13:38Z
+-- bucket notification
+cloudtrail-to-sentinel
+-- queue
+https://sqs.us-east-1.amazonaws.com/58********27/sentinel-cloudtrail
+-- role
+OIDC_SentinelCloudTrail
+-- OIDC providers
+arn:aws:iam::58********27:oidc-provider/sts.windows.net/<guid>/
+== teardown run by Claude at Matt's request 2026-11-30T13:43Z
+-- 1 put-bucket-notification-configuration {} (remove cloudtrail-to-sentinel)
+   ok
+   read-back (QueueConfigurations ids):
+None
+-- 2 sqs delete-queue sentinel-cloudtrail
+   ok
+-- 3 iam delete-role-policy sentinel-read-cloudtrail
+   ok
+-- 4 iam delete-role OIDC_SentinelCloudTrail
+   ok
+-- 5 iam delete-open-id-connect-provider (Microsoft Sentinel issuer)
+   ok
+-- 6 az monitor diagnostic-settings subscription delete activity-to-log-sentinel-lab
+   ok
+-- 7 az rest DELETE microsoft.aadiam/diagnosticSettings/entra-audit-to-log-sentinel-lab
+   ok
+-- 8 az ad group delete lab-audit-test (by object id)
+   SKIPPED: expected exactly one group, found 0
+-- 8 (retry) az ad group delete lab-audit-test (by object id)
+   ok
+-- 9 az group delete rg-sentinel-lab (started 13:44:10Z)
+   ok (finished 13:46:29Z)
+== after teardown 2026-11-30T13:46Z (read-only checks)
+-- AWS bucket notification (QueueConfigurations):
+0
+-- AWS queues named sentinel*:
+0
+-- AWS role OIDC_SentinelCloudTrail:
+NoSuchEntity
+-- AWS OIDC providers:
+0
+-- AWS kept: org-trail IsLogging:
+True
+-- Azure resource group rg-sentinel-lab exists:
+false
+-- Azure subscription diagnostic settings:
+0
+-- Azure tenant (Entra) diagnostic settings:
+0
+-- Entra groups named lab-audit-test:
+0
+-- left in place (decided by Matt 2026-11-30)
+   Microsoft Defender custom detection rules created by the Amazon Web Services Content hub install:
+   61 listed after the workspace was deleted, all disabled (checked on the Defender custom detection
+   rules page, 2026-11-30). Inert: switched off, and their AWSCloudTrail table no longer exists.
+   Also kept: the AWS trail org-trail (logging), GuardDuty and its alert path, the Azure subscription
+   and tenant, and the 10 USD budget.
+-- notes on this run
+   Steps 1-5 ran in one pass. The first attempt at steps 6-8 stopped on a zsh error before deleting
+   anything (checked read-only); the second ran 6 and 7 but skipped 8 because macOS's bash has no
+   mapfile, so its one-group safety check found 0 groups; the third run deleted the group.
+   The provider ARN in the before-snapshot was masked afterwards (<guid>) so the file passes the gate.
