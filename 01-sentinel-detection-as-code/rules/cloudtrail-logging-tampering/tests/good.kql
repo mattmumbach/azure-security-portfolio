@@ -1,0 +1,6 @@
+// Must not catch (expect 0 rows): logging started; a status read; Security Hub describing trails.
+let AWSCloudTrail = datatable(TimeGenerated:datetime, EventSource:string, EventName:string, RequestParameters:string, ErrorCode:string, SessionIssuerUserName:string, SourceIpAddress:string, UserAgent:string)[
+    datetime(2026-11-28 12:00), "cloudtrail.amazonaws.com", "StartLogging", '{"name":"org-trail"}', "", "ExampleAdminRole", "203.0.113.60", "aws-cli/2.34.20",
+    datetime(2026-11-28 12:05), "cloudtrail.amazonaws.com", "GetTrailStatus", '{"name":"org-trail"}', "", "ExampleAdminRole", "203.0.113.61", "aws-cli/2.34.20",
+    datetime(2026-11-28 12:10), "cloudtrail.amazonaws.com", "DescribeTrails", '{"trailNameList":["org-trail"]}', "", "AWSServiceRoleForSecurityHub", "securityhub.amazonaws.com", "securityhub.amazonaws.com"
+];

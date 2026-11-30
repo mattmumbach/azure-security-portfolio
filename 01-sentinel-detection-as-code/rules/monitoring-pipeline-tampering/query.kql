@@ -1,0 +1,9 @@
+// Sentinel data connector or diagnostic setting changed or deleted.
+// Changes to the monitoring pipeline are rare and high-value: every successful one is surfaced
+// for review against planned work. Start/Accept rows are dropped so one change gives one alert.
+AzureActivity
+| where OperationNameValue has_any ("MICROSOFT.SECURITYINSIGHTS/DATACONNECTORS/", "MICROSOFT.INSIGHTS/DIAGNOSTICSETTINGS/")
+| where OperationNameValue endswith "/WRITE" or OperationNameValue endswith "/DELETE"
+| where ActivityStatusValue =~ "Success"
+| extend Target = tostring(split(_ResourceId, "/")[-1])
+| project TimeGenerated, OperationNameValue, Target, Caller, CallerIpAddress

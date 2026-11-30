@@ -1,0 +1,34 @@
+name: CloudTrail logging stopped, deleted, redirected or narrowed
+description: >
+  Alerts on any attempt - successful or failed - to stop a CloudTrail trail, delete it, change
+  where it delivers (UpdateTrail), or narrow what it records (PutEventSelectors). Disabling audit
+  logging is a common early step after an AWS compromise.
+severity: High
+mitre:
+  - T1562.008   # Impair Defenses: Disable or Modify Cloud Logs
+data_source: AWSCloudTrail
+query: query.kql
+query_frequency: 1h
+query_period: 2h     # one measured CloudTrail-to-Sentinel delay was 6m54s (2026-11-27)
+trigger: count > 0
+tests:
+  - file: tests/bad.kql
+    expect_rows: 3
+  - file: tests/good.kql
+    expect_rows: 0
+real_data:
+  window: 7 days to 2026-11-28
+  matches: 0
+notes:
+  - Failed attempts alert too; ErrorCode shows whether the attempt worked.
+  - StopLogging, DeleteTrail and UpdateTrail name the trail in requestParameters.name (seen in a
+    real StopLogging record). PutEventSelectors takes TrailName per the AWS CLI skeleton, so the
+    query falls back to requestParameters.trailName; that field was not seen in a real record.
+  - The first version read only .name and left Trail empty for PutEventSelectors; the bad test
+    exposed it, and coalesce() fixed it.
+related:
+  - The aws-security-portfolio project 2 restarts the trail automatically within seconds; this
+    rule makes sure the attempt is seen even when the restart succeeds.
+limits:
+  - CreateTrail is not in the list, so an attacker creating a separate trail of their own is not
+    covered. Candidate for a later rule.

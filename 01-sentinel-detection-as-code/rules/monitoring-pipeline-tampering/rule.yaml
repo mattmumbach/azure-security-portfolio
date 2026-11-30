@@ -1,0 +1,32 @@
+name: Sentinel data connector or diagnostic setting changed or deleted
+description: >
+  Alerts on every successful write or delete of a Microsoft Sentinel data connector, or of an
+  Azure Monitor diagnostic setting, in the subscription's Activity log. Disconnecting a connector
+  or deleting the setting that feeds the workspace silently stops logs from arriving - a way to
+  blind the SOC before acting. Changes here are rare, so each one is reviewed against planned work.
+severity: Medium
+mitre:
+  - T1562.008   # Impair Defenses: Disable or Modify Cloud Logs
+data_source: AzureActivity
+query: query.kql
+query_frequency: 1h
+query_period: 2h     # Azure Activity delay not measured; Microsoft only says a new setting's data "should start flowing" within 90 minutes
+trigger: count > 0
+tests:
+  - file: tests/bad.kql
+    expect_rows: 3
+  - file: tests/good.kql
+    expect_rows: 0
+real_data:
+  window: 7 days to 2026-11-28
+  matches: 3
+  explanation: all legitimate setup - two connector definitions written by the Amazon Web Services
+    Content hub install, and one connection added on the S3 connector page
+limits:
+  - Deleting the diagnostic setting that feeds AzureActivity may stop the feed before the delete
+    event itself is delivered; not verified.
+  - Microsoft Entra diagnostic settings are tenant-level and do not appear in AzureActivity, so
+    this rule does not see them.
+tuning:
+  - Do not exclude known admins - a stolen admin account is the case that matters. Match alerts to
+    change tickets instead.

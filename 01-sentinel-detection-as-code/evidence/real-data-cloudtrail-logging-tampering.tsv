@@ -1,0 +1,2 @@
+# Rule cloudtrail-logging-tampering run unchanged against real data, last 7 days. Run 2026-11-28T21:37Z, timespan P7D.
+TimeGenerated	EventName	Trail	ErrorCode	SessionIssuerUserName	SourceIpAddress	UserAgent

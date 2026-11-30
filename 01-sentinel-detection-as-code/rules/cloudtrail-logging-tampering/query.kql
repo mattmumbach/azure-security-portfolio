@@ -1,0 +1,9 @@
+// CloudTrail logging stopped, deleted, redirected or narrowed.
+// Successful AND failed attempts both alert; ErrorCode shows which.
+let TamperEvents = dynamic(["StopLogging", "DeleteTrail", "UpdateTrail", "PutEventSelectors"]);
+AWSCloudTrail
+| where EventSource == "cloudtrail.amazonaws.com"
+| where EventName in (TamperEvents)
+| extend Params = parse_json(RequestParameters)
+| extend Trail = coalesce(tostring(Params.name), tostring(Params.trailName))
+| project TimeGenerated, EventName, Trail, ErrorCode, SessionIssuerUserName, SourceIpAddress, UserAgent

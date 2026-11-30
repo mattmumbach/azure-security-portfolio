@@ -1,0 +1,18 @@
+.lab-env
+.env
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+*.pem
+*.key
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Working material, kept on disk and out of the public repo.
+# The repo holds finished work only.
+CLAUDE.md
+HANDOFF.md
+notes/
+plans/

@@ -1,0 +1,7 @@
+// Must not catch (expect 0 rows): the Start row of a connector delete; a connector read; a
+// content template write (hundreds happen during a Content hub install).
+let AzureActivity = datatable(TimeGenerated:datetime, OperationNameValue:string, ActivityStatusValue:string, Caller:string, CallerIpAddress:string, _ResourceId:string)[
+    datetime(2026-11-28 12:00), "MICROSOFT.SECURITYINSIGHTS/DATACONNECTORS/DELETE", "Start", "admin@example.com", "203.0.113.40", "/subscriptions/11111111-0000-0000-0000-000000000001/resourcegroups/rg-example/providers/microsoft.operationalinsights/workspaces/log-example/providers/microsoft.securityinsights/dataconnectors/awss3",
+    datetime(2026-11-28 12:05), "MICROSOFT.SECURITYINSIGHTS/DATACONNECTORS/READ", "Success", "admin@example.com", "203.0.113.41", "/subscriptions/11111111-0000-0000-0000-000000000001/resourcegroups/rg-example/providers/microsoft.operationalinsights/workspaces/log-example/providers/microsoft.securityinsights/dataconnectors/awss3",
+    datetime(2026-11-28 12:10), "MICROSOFT.SECURITYINSIGHTS/CONTENTTEMPLATES/WRITE", "Success", "admin@example.com", "203.0.113.42", "/subscriptions/11111111-0000-0000-0000-000000000001/resourcegroups/rg-example/providers/microsoft.operationalinsights/workspaces/log-example/providers/microsoft.securityinsights/contenttemplates/example-template"
+];

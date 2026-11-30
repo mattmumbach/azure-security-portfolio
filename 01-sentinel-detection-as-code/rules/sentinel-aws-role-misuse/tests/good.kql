@@ -1,0 +1,7 @@
+// Must not catch (expect 0 rows): (1) Sentinel's normal hourly sign-in; (2) the AWS CLI signing in
+// to a different federated role; (3) a different event. Example account and documentation IPs.
+let AWSCloudTrail = datatable(TimeGenerated:datetime, EventName:string, RequestParameters:string, UserAgent:string, ErrorCode:string, ErrorMessage:string, SourceIpAddress:string)[
+    datetime(2026-11-28 12:00), "AssumeRoleWithWebIdentity", '{"roleArn":"arn:aws:iam::123456789012:role/OIDC_SentinelCloudTrail"}', "aws-sdk-dotnet-coreclr/4.0.6.6 ua/2.1 os/windows#10.0.20348", "", "", "203.0.113.20",
+    datetime(2026-11-28 12:10), "AssumeRoleWithWebIdentity", '{"roleArn":"arn:aws:iam::123456789012:role/SomeOtherFederatedRole"}', "aws-cli/2.34.20", "", "", "203.0.113.21",
+    datetime(2026-11-28 12:20), "GetCallerIdentity", '{}', "aws-cli/2.34.20", "", "", "203.0.113.22"
+];

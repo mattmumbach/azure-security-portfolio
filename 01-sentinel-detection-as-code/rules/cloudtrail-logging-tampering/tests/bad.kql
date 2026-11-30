@@ -1,0 +1,7 @@
+// Must catch (expect 3 rows, Trail filled on all): logging stopped; a failed trail delete from a
+// script; the trail's event selectors narrowed (request field trailName). Documentation IPs.
+let AWSCloudTrail = datatable(TimeGenerated:datetime, EventSource:string, EventName:string, RequestParameters:string, ErrorCode:string, SessionIssuerUserName:string, SourceIpAddress:string, UserAgent:string)[
+    datetime(2026-11-28 12:00), "cloudtrail.amazonaws.com", "StopLogging", '{"name":"org-trail"}', "", "ExampleAdminRole", "203.0.113.50", "aws-cli/2.34.20",
+    datetime(2026-11-28 12:05), "cloudtrail.amazonaws.com", "DeleteTrail", '{"name":"org-trail"}', "AccessDenied", "ExampleReadOnlyRole", "203.0.113.51", "Boto3/1.35.0",
+    datetime(2026-11-28 12:10), "cloudtrail.amazonaws.com", "PutEventSelectors", '{"trailName":"org-trail"}', "", "ExampleAdminRole", "203.0.113.52", "aws-cli/2.34.20"
+];

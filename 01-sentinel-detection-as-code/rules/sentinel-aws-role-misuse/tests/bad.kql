@@ -1,0 +1,6 @@
+// Must catch (expect 2 rows): (1) a successful sign-in from the AWS CLI instead of Microsoft's
+// collector; (2) Microsoft's agent refused with AccessDenied. Example account and documentation IPs.
+let AWSCloudTrail = datatable(TimeGenerated:datetime, EventName:string, RequestParameters:string, UserAgent:string, ErrorCode:string, ErrorMessage:string, SourceIpAddress:string)[
+    datetime(2026-11-28 12:00), "AssumeRoleWithWebIdentity", '{"roleArn":"arn:aws:iam::123456789012:role/OIDC_SentinelCloudTrail"}', "aws-cli/2.34.20", "", "", "203.0.113.10",
+    datetime(2026-11-28 12:05), "AssumeRoleWithWebIdentity", '{"roleArn":"arn:aws:iam::123456789012:role/OIDC_SentinelCloudTrail"}', "aws-sdk-dotnet-coreclr/4.0.6.6", "AccessDenied", "Not authorized to perform sts:AssumeRoleWithWebIdentity", "203.0.113.11"
+];

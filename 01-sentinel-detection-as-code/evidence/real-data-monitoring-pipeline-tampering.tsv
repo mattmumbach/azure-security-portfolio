@@ -1,0 +1,5 @@
+# Rule monitoring-pipeline-tampering run unchanged against real data, last 7 days. Run 2026-11-28T21:37Z, timespan P7D.
+TimeGenerated	OperationNameValue	Target	Caller	CallerIpAddress
+2026-11-25T15:10:42.7673763Z	MICROSOFT.SECURITYINSIGHTS/DATACONNECTORS/WRITE	aws	<email>	<ip>
+2026-11-25T15:10:42.8135614Z	MICROSOFT.SECURITYINSIGHTS/DATACONNECTORS/WRITE	awss3	<email>	<ip>
+2026-11-25T18:31:09.3986613Z	MICROSOFT.SECURITYINSIGHTS/DATACONNECTORS/WRITE	<guid>	<email>	<ip>

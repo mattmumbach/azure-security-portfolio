@@ -1,0 +1,11 @@
+# Who makes the API calls in the AWS account: CloudTrail events by role and identity type, last 24 hours. Run 2026-11-28T21:37Z.
+SessionIssuerUserName	UserIdentityType	calls
+AWSServiceRoleForConfig	AssumedRole	1939
+	AWSService	1818
+AWSServiceRoleForSecurityHub	AssumedRole	301
+AWSServiceRoleForResourceExplorer	AssumedRole	111
+	WebIdentityUser	26
+	IdentityCenterUser	7
+	AssumedRole	2
+AWSReservedSSO_AdministratorAccess_e5617a3f6dcf8c2a	AssumedRole	2
+	SAMLUser	1

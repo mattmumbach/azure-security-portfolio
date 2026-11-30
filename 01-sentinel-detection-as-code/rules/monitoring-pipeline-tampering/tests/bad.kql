@@ -1,0 +1,7 @@
+// Must catch (expect 3 rows): a connector deleted; the Activity log's diagnostic setting deleted;
+// a connector changed. Placeholder subscription GUID, example.com caller, documentation IPs.
+let AzureActivity = datatable(TimeGenerated:datetime, OperationNameValue:string, ActivityStatusValue:string, Caller:string, CallerIpAddress:string, _ResourceId:string)[
+    datetime(2026-11-28 12:00), "MICROSOFT.SECURITYINSIGHTS/DATACONNECTORS/DELETE", "Success", "admin@example.com", "203.0.113.30", "/subscriptions/11111111-0000-0000-0000-000000000001/resourcegroups/rg-example/providers/microsoft.operationalinsights/workspaces/log-example/providers/microsoft.securityinsights/dataconnectors/awss3",
+    datetime(2026-11-28 12:05), "MICROSOFT.INSIGHTS/DIAGNOSTICSETTINGS/DELETE", "Success", "admin@example.com", "203.0.113.31", "/subscriptions/11111111-0000-0000-0000-000000000001/providers/microsoft.insights/diagnosticsettings/activity-to-log-example",
+    datetime(2026-11-28 12:10), "MICROSOFT.SECURITYINSIGHTS/DATACONNECTORS/WRITE", "Success", "admin@example.com", "203.0.113.32", "/subscriptions/11111111-0000-0000-0000-000000000001/resourcegroups/rg-example/providers/microsoft.operationalinsights/workspaces/log-example/providers/microsoft.securityinsights/dataconnectors/azureactivity"
+];

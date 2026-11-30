@@ -1,0 +1,29 @@
+name: Sentinel AWS connector role used abnormally
+description: >
+  Alerts when the IAM role that Microsoft Sentinel's AWS S3 connector assumes
+  (OIDC_SentinelCloudTrail) is signed in to with an error, or by anything other than
+  Microsoft's collector. The role is assumed through OIDC federation (AssumeRoleWithWebIdentity);
+  a different user agent suggests the trust is being used by someone else, and a failure
+  suggests a forged or mis-scoped token.
+severity: Medium
+mitre:
+  - T1078.004   # Valid Accounts: Cloud Accounts
+data_source: AWSCloudTrail
+query: query.kql
+query_frequency: 1h
+query_period: 2h     # looks back further than it runs: one measured CloudTrail-to-Sentinel delay was 6m54s (2026-11-27)
+trigger: count > 0
+tests:
+  - file: tests/bad.kql
+    expect_rows: 2
+  - file: tests/good.kql
+    expect_rows: 0
+baseline:
+  measured: 2026-11-27
+  pattern: one sign-in per hour at about :34, occasionally two in the same second
+  user_agent: aws-sdk-dotnet-coreclr (Windows)
+  errors_in_7_days: 0
+tuning:
+  - If Microsoft changes the collector's SDK, update ExpectedAgent in query.kql.
+  - User agents can be forged, so this rule cannot catch an attacker who copies the agent string;
+    the failed-sign-in half still applies.

@@ -1,0 +1,11 @@
+// Sentinel AWS connector role used abnormally.
+// Flags any sign-in to the Sentinel S3 connector's role that failed, or that came from
+// something other than Microsoft's collector. Baseline: see rule.yaml.
+let SentinelRole = ":role/OIDC_SentinelCloudTrail";
+let ExpectedAgent = "aws-sdk-dotnet-coreclr/";
+AWSCloudTrail
+| where EventName == "AssumeRoleWithWebIdentity"
+| extend RoleArn = tostring(parse_json(RequestParameters).roleArn)
+| where RoleArn endswith SentinelRole
+| where isnotempty(ErrorCode) or not(UserAgent startswith ExpectedAgent)
+| project TimeGenerated, UserAgent, ErrorCode, ErrorMessage, SourceIpAddress

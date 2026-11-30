@@ -1,0 +1,8 @@
+cloudtrail-logging-tampering     tests/bad.kql    expect 3  got 3      PASS
+cloudtrail-logging-tampering     tests/good.kql   expect 0  got 0      PASS
+monitoring-pipeline-tampering    tests/bad.kql    expect 3  got 3      PASS
+monitoring-pipeline-tampering    tests/good.kql   expect 0  got 0      PASS
+sentinel-aws-role-misuse         tests/bad.kql    expect 2  got 2      PASS
+sentinel-aws-role-misuse         tests/good.kql   expect 0  got 0      PASS
+
+6 tests, 6 passed
